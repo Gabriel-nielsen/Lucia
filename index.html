@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lúcia — tell it your story. It finds your next paycheck.</title>
+<meta name="description" content="Lúcia is a fictional company for 2035: an app older Brazilians talk to, and it finds paid work that already has a buyer.">
+<meta property="og:title" content="Lúcia">
+<meta property="og:description" content="Tell it your story. It finds your next paycheck.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fbfbfd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F4C4A'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23F2B53B' font-family='Arial'%3EL%3C/text%3E%3C/svg%3E">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Concept: a product page told through one woman. Light paper, ink type, one warm accent. The page completes itself as you scroll. */
+:root{
+  --bg:#fbfbfd;
+  --ink:#1d1d1f;
+  --ink-2:#6e6e73;
+  --line:#d8d8dd;
+  --mint:#e6efec;
+  --teal:#0F4C4A;
+  --teal-2:#2F7A74;
+  --amber:#F2B53B;
+  --sf:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Inter','Helvetica Neue',Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sf);font-size:17px;line-height:1.47;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+h1,h2,h3,p,blockquote{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:19px;line-height:1.2;font-weight:600;letter-spacing:.005em;color:var(--teal)}
+.lnk{color:var(--teal);text-decoration:none;font-size:21px;line-height:1.2;display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+.lnk:hover{text-decoration:underline}
+.mark{background:linear-gradient(transparent 58%,var(--amber) 58%,var(--amber) 92%,transparent 92%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;height:52px;background:rgba(251,251,253,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+.nav .wrap{height:52px;display:flex;align-items:center;gap:8px}
+.brand{font-weight:700;font-size:22px;letter-spacing:-.03em;text-decoration:none;color:var(--teal);min-height:44px;display:inline-flex;align-items:center;margin-right:auto}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.nav .lk{font-size:13px;color:var(--ink);opacity:.62;text-decoration:none;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;transition:opacity .2s}
+.nav .lk:hover,.nav .lk.on{opacity:1}
+.pillwrap{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.pill{font-size:13px;font-weight:600;background:var(--teal);color:#fff;border-radius:980px;padding:6px 14px;line-height:1.3}
+.pillwrap:hover .pill{background:var(--teal-2)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;text-align:center;padding-top:80px;overflow:hidden}
+.hero .eyebrow{color:var(--ink-2);font-weight:500}
+.hero h1{margin-top:4px;font-size:clamp(80px,17vw,184px);line-height:1;font-weight:700;letter-spacing:-.06em;color:var(--teal)}
+.tag{margin:10px auto 0;max-width:14em;font-size:clamp(28px,4.6vw,56px);line-height:1.08;font-weight:700;letter-spacing:-.035em}
+.hero .sub{margin:20px auto 0;max-width:24em;font-size:clamp(19px,2vw,25px);line-height:1.35;color:var(--ink-2);letter-spacing:-.012em}
+.hero .links{margin-top:18px;display:flex;justify-content:center;gap:28px;flex-wrap:wrap}
+#wave{display:block;width:100%;height:clamp(200px,30vw,340px);margin-top:24px}
+
+/* ---------- scenes ---------- */
+.scene{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding-top:52px}
+.stage-grid{height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:96px;align-items:center}
+.stage-grid.flip{grid-template-columns:auto minmax(0,1fr)}
+.stage-grid.flip .caps{order:2}
+.caps{position:relative;height:420px;max-width:560px}
+.cap{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);opacity:0;will-change:opacity,transform}
+.cap h2{font-size:clamp(38px,4.8vw,72px);line-height:1.05;font-weight:700;letter-spacing:-.04em}
+.cap p{margin-top:18px;font-size:clamp(18px,1.8vw,22px);line-height:1.4;color:var(--ink-2);letter-spacing:-.012em;max-width:25em}
+.cap p b{color:var(--ink);font-weight:600}
+.cap p.q{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:clamp(17px,1.7vw,21px);line-height:1.4;color:var(--ink);font-style:italic;letter-spacing:-.01em}
+.cap p.q span{display:block;margin-top:6px;font-style:normal;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--teal)}
+
+/* rosa walk */
+.walk-stage{transition:none}
+.walk-grid{height:100%;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:72px;align-items:center;justify-items:stretch;text-align:left}
+.doodles{position:relative;width:100%;aspect-ratio:400/340}
+.doodles svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0}
+.doodles .d{fill:none;stroke:#1d1d1f;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 3;stroke-dashoffset:1.02}
+.doodles .f{fill:#F2B53B;stroke:none;opacity:0}
+.doodles .f.g{fill:#c4c9cd}
+.icons{position:relative;width:100%;aspect-ratio:1/1;max-width:300px;border-radius:50%;background:rgba(255,255,255,.55)}
+.icons svg{position:absolute;inset:14%;width:72%;height:72%;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;will-change:opacity,transform}
+.chaps{position:relative;height:460px;width:100%}
+.chap{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);opacity:0;will-change:opacity,transform}
+.chap .kick{font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.chap blockquote{margin:14px 0 0;font-size:clamp(28px,3.6vw,52px);line-height:1.08;font-weight:700;letter-spacing:-.035em;max-width:14em}
+.chap .ctx{margin:22px 0 0;font-size:clamp(17px,1.7vw,21px);line-height:1.4;color:var(--ink-2);max-width:26em}
+.dots{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);display:flex;justify-content:center;gap:10px}
+.dots i{display:block;width:8px;height:8px;border-radius:50%;background:rgba(29,29,31,.22);transition:background .3s,transform .3s}
+.dots i.on{background:var(--ink);transform:scale(1.35)}
+.walk-label{position:absolute;left:0;right:0;top:calc(52px + 22px);text-align:center;margin:0}
+
+/* definition reveal */
+.reveal-stage{display:flex;flex-direction:column;justify-content:center}
+.reveal{margin-top:20px;font-size:clamp(32px,5.8vw,80px);line-height:1.08;font-weight:700;letter-spacing:-.04em;max-width:15em}
+.w{transition:color .25s}
+
+/* phone */
+.phone{--ph:min(690px,calc(100svh - 130px));position:relative;height:var(--ph);width:calc(var(--ph) * .4752);border-radius:calc(var(--ph) * .064);background:linear-gradient(150deg,#4a4a4d,#1c1c1e 40%,#2c2c2e);padding:calc(var(--ph) * .011);box-shadow:inset 0 0 0 1.5px #6b6b70,0 50px 80px -34px rgba(15,76,74,.5),0 24px 50px -24px rgba(0,0,0,.45);justify-self:center}
+.vp{position:relative;width:100%;height:100%;border-radius:calc(var(--ph) * .054);overflow:hidden;background:#F4F6F5}
+.island{position:absolute;top:calc(var(--ph) * .018);left:50%;transform:translateX(-50%);width:27%;height:3.4%;background:#000;border-radius:99px;z-index:6}
+.s{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;transform:scale(.7);padding:58px 24px 28px;background:#F4F6F5;color:#17211F;font-family:var(--sf);letter-spacing:0;display:flex;flex-direction:column;gap:18px}
+.s .row{display:flex;flex-direction:row}
+.s .gk{font-weight:700;letter-spacing:-.025em}
+.s .card{background:#fff;border-radius:20px;padding:16px 18px}
+.s .ico{width:44px;height:44px;border-radius:22px;background:#F2B53B;flex-shrink:0}
+.s .sbtn{display:flex;align-items:center;justify-content:center;border-radius:18px;font-size:19px;font-weight:600;transition:transform .25s,background .25s,color .25s}
+.bars{display:flex;align-items:center;gap:6px;height:64px}
+.bars i{display:block;width:6px;border-radius:3px;background:#2F7A74;height:var(--h);animation:bar 1.4s ease-in-out infinite;animation-delay:var(--d);transform-origin:50% 50%}
+@keyframes bar{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.caret:after{content:"";display:inline-block;width:2px;height:1em;background:#0F4C4A;margin-left:2px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tg{min-width:64px;min-height:44px;border-radius:22px;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;background:#E3E8E6;color:#17211F;transition:background .3s,color .3s}
+.tg .yes{display:none}
+.tg.on{background:#2F7A74;color:#fff}
+.tg.on .yes{display:inline}
+.tg.on .no{display:none}
+.best{transition:box-shadow .3s}
+.sbtn.press{background:#F2B53B !important;color:#17211F !important;transform:scale(.97)}
+.sbtn.ring{box-shadow:0 0 0 6px rgba(15,76,74,.18)}
+.erased{position:absolute;inset:0;background:#F4F6F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;pointer-events:none;z-index:4;text-align:center;padding:0 40px}
+.erased b{font-size:40px;font-weight:700;letter-spacing:-.03em}
+.erased span{font-size:20px;color:#3B4A47}
+.tagfree{position:absolute;right:-76px;bottom:20%;background:var(--ink);color:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 20px 40px -12px rgba(0,0,0,.4);font-weight:600;font-size:17px;line-height:1.2;opacity:0;transform:scale(.85);z-index:7;white-space:nowrap}
+.tagfree small{display:block;font-size:13px;font-weight:500;color:#c7c7cc;margin-top:2px}
+.pwrap{position:relative;justify-self:center}
+
+/* layers */
+.layers-stage{display:flex;flex-direction:column;justify-content:center;gap:28px;text-align:center}
+.layers-stage h2{font-size:clamp(38px,5.8vw,76px);line-height:1.04;font-weight:700;letter-spacing:-.04em}
+.layers-stage .sub{margin:12px auto 0;font-size:clamp(18px,1.9vw,24px);color:var(--ink-2);max-width:26em;line-height:1.3}
+.layers-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center;text-align:left;max-width:1000px;margin:0 auto;width:100%}
+.expl{width:min(500px,100%,calc((100svh - 330px) * .97));justify-self:end;aspect-ratio:600/610}
+.expl svg{display:block;width:100%;height:100%;overflow:visible}
+.expl g{transition:opacity .35s}
+.expl text{font-family:var(--sf);font-weight:700;text-anchor:middle;letter-spacing:-.02em}
+.lyl{display:flex;flex-direction:column;gap:22px}
+.lyi{opacity:0;transition:opacity .35s,transform .35s;transform:translateX(10px)}
+.lyi .k{font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--teal)}
+.lyi h3{margin-top:4px;font-size:clamp(26px,3vw,38px);line-height:1.08;font-weight:700;letter-spacing:-.03em}
+.lyi p{margin-top:6px;font-size:clamp(16px,1.5vw,19px);color:var(--ink-2);line-height:1.38;max-width:24em}
+
+/* money */
+.moneyvis{width:min(540px,100%);justify-self:center}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px 30px 26px;box-shadow:0 30px 60px -36px rgba(0,0,0,.25)}
+.mcard .lab{font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.mcard .amt{margin-top:6px;font-size:clamp(46px,6vw,76px);line-height:1;font-weight:700;letter-spacing:-.05em}
+.mcard .who{font-size:16px;color:var(--ink-2);margin-top:4px}
+.mbar{margin-top:22px;height:48px;border-radius:14px;background:var(--mint);overflow:hidden}
+.mbar-in{display:flex;height:100%;transform-origin:0 50%;transform:scaleX(0)}
+.mbar-in .a{width:89.2857%;background:var(--ink);transition:background .5s}
+.mbar-in .b{width:10.7143%;background:#8e8e93;transition:background .5s}
+.mbar-in.split .a{background:var(--teal)}
+.mbar-in.split .b{background:var(--amber)}
+.mleg{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.mleg>div{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:baseline;opacity:0;transition:opacity .5s,transform .5s;transform:translateY(8px)}
+.mleg>div.on{opacity:1;transform:none}
+.mleg i{width:14px;height:14px;border-radius:4px;display:block;align-self:center}
+.mleg b{font-size:19px;font-weight:600;letter-spacing:-.015em}
+.mleg span{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.mleg small{display:block;font-size:14px;font-weight:400;color:var(--ink-2);margin-top:2px}
+.mpartner{margin-top:18px;border:2px dashed var(--line);border-radius:18px;padding:14px 16px;font-size:16px;line-height:1.35;color:var(--ink-2);opacity:0;transition:opacity .5s}
+.mpartner.on{opacity:1}
+.mpartner b{color:var(--ink)}
+
+/* numbers */
+.numbers{background:var(--teal);color:#fff;padding-block:140px}
+.numbers .eyebrow{color:var(--amber)}
+.numbers h2{margin-top:10px;font-size:clamp(38px,6.6vw,92px);line-height:1.02;font-weight:700;letter-spacing:-.045em;max-width:11em}
+.bignum{margin-top:48px;font-size:clamp(84px,19vw,260px);line-height:.92;font-weight:700;letter-spacing:-.06em;color:var(--amber)}
+.numbers .lead{margin-top:12px;font-size:clamp(20px,2.4vw,32px);line-height:1.2;font-weight:600;letter-spacing:-.02em;max-width:18em}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;margin-top:88px}
+.pair b{display:block;font-size:clamp(52px,8.4vw,120px);line-height:1;font-weight:700;letter-spacing:-.05em}
+.pair>div>span{display:block;margin-top:10px;font-size:clamp(17px,1.8vw,22px);color:#bfd6d2;line-height:1.3;max-width:15em}
+.market{margin-top:96px;padding-top:36px;border-top:1px solid rgba(255,255,255,.22);font-size:clamp(24px,3.2vw,44px);line-height:1.12;font-weight:700;letter-spacing:-.035em;max-width:19em}
+.market span{color:#bfd6d2}
+.numbers .fine{margin-top:28px;font-size:13px;line-height:1.5;color:#bfd6d2;max-width:60em}
+
+/* highlights */
+.why{padding-block:140px 120px}
+.why h2{font-size:clamp(38px,6.2vw,84px);line-height:1.03;font-weight:700;letter-spacing:-.045em;max-width:11em}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:56px;padding:0 max(20px,calc((100vw - 1180px)/2 + 20px)) 8px;scroll-padding-left:max(20px,calc((100vw - 1180px)/2 + 20px));scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.hl{flex:0 0 min(620px,84vw);height:min(540px,72svh);scroll-snap-align:start;border-radius:28px;background:#fff;border:1px solid var(--line);padding:42px 38px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.hl .k{font-size:15px;font-weight:600;color:var(--teal);letter-spacing:.01em}
+.hl h3{margin-top:8px;font-size:clamp(30px,3.6vw,48px);line-height:1.06;font-weight:700;letter-spacing:-.035em;max-width:10em}
+.hl p{font-size:clamp(17px,1.7vw,21px);line-height:1.38;color:var(--ink-2);max-width:23em}
+.hl .stat{font-size:clamp(88px,13vw,168px);line-height:.9;font-weight:700;letter-spacing:-.06em}
+.hl .yrs{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.hl .yrs li{display:grid;grid-template-columns:56px 1fr;gap:10px;font-size:16px;line-height:1.35;color:var(--ink-2)}
+.hl .yrs b{color:var(--ink);font-weight:700}
+.hl.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.hl.teal .k{color:var(--amber)}
+.hl.teal p{color:#cfe3df}
+.hl.amber{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.hl.amber .k{color:var(--ink)}
+.hl.amber p{color:#3b2e00}
+.hl.mint{background:var(--mint);border-color:var(--mint)}
+.railnav{display:flex;justify-content:flex-end;gap:12px;margin-top:28px}
+.rbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,opacity .2s}
+.rbtn:hover{background:var(--mint)}
+.rbtn[disabled]{opacity:.35;cursor:default}
+
+/* closing + footer */
+.closing{padding-block:140px 120px;text-align:center;background:var(--mint)}
+.closing h2{font-size:clamp(42px,7.8vw,112px);line-height:1;font-weight:700;letter-spacing:-.05em;max-width:9em;margin:0 auto}
+.closing .q{margin:36px auto 0;max-width:20em;font-size:clamp(21px,2.4vw,30px);line-height:1.3;font-style:italic;letter-spacing:-.015em}
+.closing .q span{display:block;margin-top:8px;font-style:normal;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--teal)}
+.closing .name{margin:48px auto 0;max-width:34em;font-size:17px;line-height:1.45;color:var(--ink-2)}
+.closing .links{margin-top:14px;display:flex;justify-content:center;gap:28px;flex-wrap:wrap}
+footer{background:var(--bg);color:var(--ink-2);padding-block:28px 40px;font-size:12px;line-height:1.5;border-top:1px solid var(--line)}
+footer p+p{margin-top:10px}
+
+
+/* mural */
+.mural-stage .wrap{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.mhead{text-align:center;opacity:0;padding-bottom:18px}
+.mhead h2{font-size:clamp(30px,4.6vw,64px);line-height:1.05;font-weight:700;letter-spacing:-.04em}
+.mhead p{margin-top:6px;font-size:clamp(15px,1.6vw,20px);color:var(--ink-2)}
+.mgrid{display:grid;grid-template-columns:repeat(var(--c),var(--tw));grid-auto-rows:var(--th);gap:var(--g);justify-content:center}
+.tile{border-radius:calc(var(--fs)*1.1);padding:.7em;font-size:var(--fs);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#fff;border:1px solid var(--line);overflow:hidden;opacity:0}
+.tile b{font-weight:700;line-height:1.12;letter-spacing:-.02em}
+.tile span{margin-top:.3em;font-size:.82em;line-height:1.2;opacity:.8}
+.tile.t1{background:var(--mint);border-color:var(--mint)}
+.tile.t2{background:#fbe9b8;border-color:#fbe9b8}
+.tile.t3{background:#f1dfd0;border-color:#f1dfd0}
+.tile.rosa{background:var(--teal);border-color:var(--teal);color:#fff;opacity:1;position:relative;z-index:5}
+.tile.rosa b{color:var(--amber)}
+
+/* ---------- phones ---------- */
+@media (max-width:900px){
+  .nav ul{display:none}
+  .stage-grid,.stage-grid.flip{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:14px;align-content:center;justify-items:center;text-align:center}
+  .stage-grid .pwrap,.stage-grid .moneyvis{order:1}
+  .stage-grid .caps,.stage-grid.flip .caps{order:2;height:250px;width:100%;max-width:560px}
+  .phone{--ph:min(500px,calc(100svh - 400px))}
+  .cap h2{font-size:clamp(28px,8vw,40px)}
+  .cap p{font-size:15px;margin-top:8px;margin-inline:auto}
+  .cap p.q{font-size:14.5px;margin-top:10px;padding-top:10px}
+  .cap p.q span{font-size:11px;margin-top:3px}
+  .tagfree{right:-4px;font-size:14px;padding:8px 12px}
+  .walk-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:6px;justify-items:center;align-content:center;padding-top:92px;padding-bottom:40px}
+  .doodles{width:min(100%,calc(30svh * 1.18))}
+  .chaps{height:min(330px,40svh)}
+  .chap{text-align:center}
+  .chap blockquote{font-size:clamp(21px,6vw,30px);margin-inline:auto}
+  .chap .ctx{font-size:15px;margin:10px auto 0}
+  .layers-grid{grid-template-columns:minmax(0,1fr);gap:16px;text-align:center}
+  .expl{justify-self:center;width:min(250px,100%,calc((100svh - 450px) * .97))}
+  .lyl{gap:0;position:relative;height:130px}
+  .lyi{position:absolute;inset:0}
+  .layers-stage{gap:12px}
+  .layers-stage .sub{font-size:16px}
+  .mcard{padding:20px 20px 18px}
+  .mbar{height:34px;margin-top:14px}
+  .mleg{margin-top:14px;gap:8px}
+  .mleg b,.mleg span{font-size:16px}
+  .mleg small{font-size:12.5px}
+  .mpartner{margin-top:12px;font-size:13.5px;padding:10px 12px}
+  .pair{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:64px}
+  .numbers,.why{padding-block:96px}
+  .hl{padding:30px 24px}
+  .market{margin-top:64px}
+  .closing{padding-block:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .bars i{animation:none}
+  .caret:after{animation:none}
+}
+</style>
+
+
+</head>
+<body>
+<!-- HERO -->
+<header class="hero" id="overview">
+  <div class="wrap">
+    <p class="eyebrow">Introducing</p>
+    <h1>Lúcia</h1>
+    <p class="tag">Tell it your story. It finds your next <span class="mark">paycheck.</span></p>
+    <p class="sub">For the millions of people over 60 whose life's work never had a name.</p>
+    <div class="links"><a class="lnk" href="#rosa">Meet Rosa &#8250;</a><a class="lnk" href="#talk">Watch it work &#8250;</a></div>
+  </div>
+  <canvas id="wave" aria-hidden="true"></canvas>
+</header>
+
+<!-- ROSA'S STORY -->
+<section class="scene" id="rosa" data-scene="walk" style="height:560vh">
+  <div class="stage walk-stage" id="walkStage"><div class="wrap" style="height:100%;position:relative">
+    <p class="eyebrow walk-label">Meet Rosa</p>
+    <div class="walk-grid">
+      <div class="doodles" id="doodles" aria-hidden="true"></div>
+      <div class="chaps" id="walkCaps">
+        <div class="chap"><p class="kick">Baturité, Ceará</p><blockquote>“I was the youngest of five. When I turned thirteen, there was nobody left above us.”</blockquote><p class="ctx">Rosa is orphaned at 13, in the interior of Ceará.</p></div>
+        <div class="chap"><p class="kick">Fortaleza</p><blockquote>“My first job was smelling bottles. If one smelled wrong, it went back.”</blockquote><p class="ctx">The five of them move to the city together. Nobody ever called smelling bottles a skill.</p></div>
+        <div class="chap"><p class="kick">Mornings and nights</p><blockquote>“I made pasta in the morning and studied at night. The pasta paid for the books.”</blockquote><p class="ctx">She never stops studying.</p></div>
+        <div class="chap"><p class="kick">The classroom</p><blockquote>“The first time a child understood fractions because of me, I knew what I was for.”</blockquote><p class="ctx">Rosa becomes a teacher.</p></div>
+        <div class="chap"><p class="kick">The exam</p><blockquote>“A desk, a salary, a technical course in economics. I thought: now I am safe.”</blockquote><p class="ctx">She passes the civil-service exam and joins a public accounts office.</p></div>
+        <div class="chap"><p class="kick">Then the machines</p><blockquote>“One day the system did in a minute what took me a week. They were very kind about it. That was the worst part.”</blockquote><p class="ctx">Artificial intelligence takes over the clerical work of her office.</p></div>
+        <div class="chap"><p class="kick">Rosa, 67</p><blockquote>“Nobody fired me. I just stopped being needed. I sat at that desk, dead weight, and I did not know what to do.”</blockquote><p class="ctx">She cannot keep up with the technology, and nobody asks what she knows.</p></div>
+        <div class="chap"><p class="kick">A Sunday in October</p><blockquote>“My granddaughter put the phone in my hand and said, Vovó, don't type. Just talk to it.”</blockquote><p class="ctx">Her granddaughter Júlia opens Lúcia. Rosa asks what on earth she would say to a telephone.</p></div>
+      </div>
+    </div>
+    <div class="dots" id="walkDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div></div>
+</section>
+
+<!-- DEFINITION -->
+<section class="scene" id="define" data-scene="reveal" style="height:230vh">
+  <div class="stage reveal-stage"><div class="wrap">
+    <p class="eyebrow">What Lúcia is</p>
+    <p class="reveal" id="reveal">Lúcia is an app you talk to. It listens to your story, finds what you can do, and connects you with work that already has a buyer. It is free for you, and what it learns <span class="hot">stays yours.</span></p>
+  </div></div>
+</section>
+
+<!-- SCENE A: TALK -->
+<section class="scene" id="talk" data-scene="A" style="height:380vh">
+  <div class="stage"><div class="wrap stage-grid">
+    <div class="caps" id="capsA">
+      <div class="cap"><h2>Just talk.</h2><p>No forms and no password. Lúcia asks one question and listens at her pace: <b>tell me about a day you were proud of your work.</b></p><p class="q">“It did not interrupt me. Not once. Not even the television does that.”<span>Dona Rosa</span></p></div>
+      <div class="cap"><h2>It hears what she can do.</h2><p>Her own words become skills. Teaching. Economics and public accounts. Making pasta from scratch. Starting over.</p><p class="q">“It read my life back to me, and I thought: this woman has done a lot.”<span>Dona Rosa</span></p></div>
+      <div class="cap"><h2>She confirms every one.</h2><p>Nothing is decided about Rosa without Rosa. If something is missing, she says so.</p><p class="q">“It asked me if that was right. Nobody asks me if that is right.”<span>Dona Rosa</span></p></div>
+    </div>
+    <div class="pwrap"><div class="phone"><div class="island"></div><div class="vp">
+      <div class="s lay" id="aTalk">
+        <div class="row" style="justify-content:space-between;align-items:center"><div class="gk" style="font-size:22px;color:#0F4C4A">Lúcia</div><div style="font-size:15px;color:#3B4A47">Step 1 of 3</div></div>
+        <div class="gk" style="font-size:34px;line-height:40px">Tell me about a day you were proud of your work.</div>
+        <div class="card"><div style="font-size:14px;font-weight:600;letter-spacing:.06em;color:#1F6460;margin-bottom:8px">DONA ROSA, LIVE</div><div class="caret" id="typedA" style="font-size:20px;line-height:30px;min-height:120px" data-text="I lost my parents at thirteen. I smelled bottles, made pasta, studied at night and became a teacher."></div></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px">
+          <div class="bars"><i style="--h:14px;--d:-.1s"></i><i style="--h:28px;--d:-.4s"></i><i style="--h:44px;--d:-.7s"></i><i style="--h:24px;--d:-1s"></i><i style="--h:56px;--d:-.3s"></i><i style="--h:36px;--d:-.6s"></i><i style="--h:18px;--d:-.9s"></i><i style="--h:48px;--d:-1.2s"></i><i style="--h:30px;--d:-.2s"></i><i style="--h:52px;--d:-.5s"></i><i style="--h:22px;--d:-.8s"></i></div>
+          <div style="width:112px;height:112px;border-radius:56px;background:#F2B53B;display:flex;align-items:center;justify-content:center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#17211F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></div>
+          <div style="font-size:18px;font-weight:500">I'm listening. Take your time.</div>
+        </div>
+        <div class="sbtn" style="min-height:56px;background:#fff;color:#0F4C4A;font-size:18px">Prefer to talk to a person?</div>
+      </div>
+      <div class="s lay" id="aHeard" style="opacity:0;gap:16px">
+        <div class="row" style="justify-content:space-between;align-items:center"><div class="gk" style="font-size:22px;color:#0F4C4A">Lúcia</div><div style="font-size:15px;color:#3B4A47">Step 2 of 3</div></div>
+        <div class="gk" style="font-size:32px;line-height:38px">Here is what we heard, Dona Rosa.</div>
+        <div class="card row hc" style="gap:14px"><div class="ico"></div><div><div style="font-size:19px;font-weight:600;line-height:24px">Teaching, for decades</div><div style="font-size:15px;line-height:21px;color:#3B4A47;margin-top:4px">You said: “I became a teacher.”</div></div></div>
+        <div class="card row hc" style="gap:14px"><div class="ico"></div><div><div style="font-size:19px;font-weight:600;line-height:24px">Economics and public accounts</div><div style="font-size:15px;line-height:21px;color:#3B4A47;margin-top:4px">You said: “I took a technical course in economics.”</div></div></div>
+        <div class="card row hc" style="gap:14px"><div class="ico"></div><div><div style="font-size:19px;font-weight:600;line-height:24px">Making pasta from scratch</div><div style="font-size:15px;line-height:21px;color:#3B4A47;margin-top:4px">You said: “I made pasta.”</div></div></div>
+        <div class="card row hc" style="gap:14px"><div class="ico"></div><div><div style="font-size:19px;font-weight:600;line-height:24px">Starting over, again and again</div><div style="font-size:15px;line-height:21px;color:#3B4A47;margin-top:4px">Orphaned at 13, you kept going.</div></div></div>
+        <div style="flex:1"></div>
+        <div class="sbtn" id="aBtn" style="min-height:60px;background:#0F4C4A;color:#fff">That's me. Show me work.</div>
+        <div class="sbtn" style="min-height:48px;color:#0F4C4A">Something is missing</div>
+      </div>
+    </div></div></div>
+  </div></div>
+</section>
+
+<!-- SCENE B: WORK -->
+<section class="scene" id="work" data-scene="B" style="height:330vh">
+  <div class="stage"><div class="wrap stage-grid flip">
+    <div class="caps" id="capsB">
+      <div class="cap"><h2>Work that already has a buyer.</h2><p>Three offers, each one paid for before she starts. A four-week household-budgeting class for a local credit cooperative. A fresh-pasta workshop. Mentoring for civil-service candidates.</p><p class="q">“I expected a list of things I could no longer do. It was a list of things people needed.”<span>Dona Rosa</span></p></div>
+      <div class="cap"><h2>And a person beside her.</h2><p>Marta is a companion. She calls on Thursday and goes through the first lesson with Rosa. Technology starts it. People finish it.</p><p class="q">“Marta called on Thursday. A real voice. She laughed at my jokes.”<span>Dona Rosa</span></p></div>
+      <div class="cap"><h2>Rosa pays nothing.</h2><p>The buyer does, every time.</p><p class="q">“I kept waiting for the part where I had to pay. It never came.”<span>Dona Rosa</span></p></div>
+    </div>
+    <div class="pwrap"><div class="phone"><div class="island"></div><div class="vp">
+      <div class="s" style="gap:16px">
+        <div class="row" style="justify-content:space-between;align-items:center"><div class="gk" style="font-size:22px;color:#0F4C4A">Lúcia</div><div style="font-size:15px;color:#3B4A47">Step 3 of 3</div></div>
+        <div class="gk" style="font-size:30px;line-height:36px">Work that already has a buyer waiting.</div>
+        <div class="card best bc" id="bBest" style="box-shadow:0 0 0 0 rgba(242,181,59,0)"><div style="font-size:13px;font-weight:600;letter-spacing:.06em;color:#1F6460">BEST FIRST STEP</div><div style="font-size:19px;font-weight:600;line-height:24px;margin-top:6px">Teach a 4-week household budgeting class</div><div style="font-size:15px;line-height:21px;color:#3B4A47;margin-top:6px">Buyer: a local credit cooperative.</div></div>
+        <div class="card bc"><div style="font-size:19px;font-weight:600;line-height:24px">A fresh-pasta workshop</div><div style="font-size:15px;line-height:21px;color:#3B4A47;margin-top:6px">Buyer: a culinary school near you.</div></div>
+        <div class="card bc"><div style="font-size:19px;font-weight:600;line-height:24px">Mentor civil-service candidates</div><div style="font-size:15px;line-height:21px;color:#3B4A47;margin-top:6px">Buyer: an exam-prep school.</div></div>
+        <div class="row" id="bMarta" style="background:#0F4C4A;border-radius:20px;padding:14px 18px;gap:14px;align-items:center;color:#fff"><div class="gk" style="width:44px;height:44px;border-radius:22px;background:#F2B53B;color:#17211F;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">M</div><div><div style="font-size:17px;font-weight:600;line-height:22px">Marta, your companion</div><div style="font-size:15px;line-height:20px">She will call you Thursday and go through the first job with you.</div></div></div>
+        <div id="bNo" style="font-size:15px;line-height:21px;color:#3B4A47">You never pay Lúcia. The buyer does.</div>
+        <div style="flex:1"></div>
+        <div class="sbtn" style="min-height:60px;background:#0F4C4A;color:#fff">Say yes to the class</div>
+      </div>
+    </div></div>
+    <div class="tagfree" id="bTag">R$ 0 for Rosa<small>The buyer pays</small></div></div>
+  </div></div>
+</section>
+
+<!-- SCENE C: PASSPORT -->
+<section class="scene" id="passport" data-scene="C" style="height:330vh">
+  <div class="stage"><div class="wrap stage-grid">
+    <div class="caps" id="capsC">
+      <div class="cap"><h2>Her story becomes a Passport.</h2><p>A record of what she can do, built from the conversation. It belongs to Rosa.</p><p class="q">“They call it a passport. I call it my story, written properly.”<span>Dona Rosa</span></p></div>
+      <div class="cap"><h2>She decides who sees it.</h2><p>A lender, an insurer, Box 24/7 lending her a projector. Each sees the Passport only when she says yes, and every look is logged.</p><p class="q">“I said yes to the projector and not now to the loan. I can say no. I like that.”<span>Dona Rosa</span></p></div>
+      <div class="cap"><h2>One tap erases everything.</h2><p>It is the rule the company is built on. Switch off all data sharing tomorrow, and Lúcia still helps.</p><p class="q">“One tap and it was gone. I tested it twice.”<span>Dona Rosa</span></p></div>
+    </div>
+    <div class="pwrap"><div class="phone"><div class="island"></div><div class="vp">
+      <div class="s" style="gap:16px">
+        <div class="row" style="justify-content:space-between;align-items:center"><div class="gk" style="font-size:22px;color:#0F4C4A">Lúcia</div><div style="font-size:15px;color:#3B4A47">My Passport</div></div>
+        <div class="gk" style="font-size:30px;line-height:36px">Your Income Passport. It belongs to you.</div>
+        <div id="cSkills" style="background:#0F4C4A;border-radius:20px;padding:16px 18px;color:#fff"><div style="font-size:13px;font-weight:600;letter-spacing:.08em;margin-bottom:6px">WHAT YOU CAN DO</div><div style="font-size:18px;line-height:26px">Teaching · Economics and public accounts · Making pasta · Starting over</div></div>
+        <div id="cWho" style="display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:14px;font-weight:600;letter-spacing:.06em;color:#1F6460">WHO MAY SEE IT</div>
+          <div class="row" style="background:#fff;border-radius:18px;padding:14px 16px;align-items:center;justify-content:space-between;gap:12px"><div><div style="font-size:18px;font-weight:600">Box 24/7</div><div style="font-size:14px;color:#3B4A47">Lends you a projector for your classes</div></div><div class="tg" id="cTg"><span class="no">Not now</span><span class="yes">Yes</span></div></div>
+          <div class="row" style="background:#fff;border-radius:18px;padding:14px 16px;align-items:center;justify-content:space-between;gap:12px"><div><div style="font-size:18px;font-weight:600">A small-business lender</div><div style="font-size:14px;color:#3B4A47">Offers a loan to start your class</div></div><div class="tg"><span class="no">Not now</span></div></div>
+        </div>
+        <div id="cLook" style="background:#fff;border-radius:18px;padding:14px 16px"><div style="font-size:14px;font-weight:600;letter-spacing:.06em;color:#1F6460;margin-bottom:4px">WHO LOOKED</div><div style="font-size:16px;line-height:22px">Box 24/7 looked yesterday, with your permission. Nobody else has.</div></div>
+        <div style="flex:1"></div>
+        <div class="sbtn" id="cErase" style="min-height:56px;border:2px solid #0F4C4A;color:#0F4C4A;font-size:18px">Erase everything</div>
+        <div class="erased" id="cDone"><b>Erased.</b><span>Nothing was kept.</span></div>
+      </div>
+    </div></div></div>
+  </div></div>
+</section>
+
+<!-- LAYERS -->
+<section class="scene" id="build" data-scene="L" style="height:320vh">
+  <div class="stage layers-stage"><div class="wrap">
+    <h2>Built in layers.</h2>
+    <p class="sub">The tip works alone. Each layer above completes it.</p>
+    <div class="layers-grid" style="margin-top:32px">
+      <div class="expl">
+        <svg viewBox="0 0 600 610" role="img" aria-label="An inverted pyramid in three layers: Partners on top, Passport in the middle, Talk to earn at the tip">
+          <g id="L3"><polygon points="0,0 600,0 506,150 94,150" fill="#0F4C4A"/><text x="300" y="92" font-size="38" fill="#fff">Partners</text></g>
+          <g id="L2"><polygon points="97,0 503,0 413,150 187,150" fill="#2F7A74"/><text x="300" y="92" font-size="38" fill="#fff">Passport</text></g>
+          <g id="L1"><polygon points="191,0 409,0 300,160" fill="#F2B53B"/><text x="300" y="52" font-size="24" fill="#1d1d1f">Talk → earn</text></g>
+        </svg>
+      </div>
+      <div class="lyl" id="lyl">
+        <div class="lyi"><p class="k">Layer 1</p><h3>Talk, then earn.</h3><p>It works on its own. Rosa talks, and Lúcia finds paid work that already has a buyer.</p></div>
+        <div class="lyi"><p class="k">Layer 2</p><h3>The Passport.</h3><p>It completes the tip. A record of what she can do, hers to share and hers to erase.</p></div>
+        <div class="lyi"><p class="k">Layer 3</p><h3>Partners.</h3><p>They use the Passport with her consent. Credit, insurance and equipment sharing, only when she says yes.</p></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- PRICING: where the money goes -->
+<section class="scene" id="pay" data-scene="P" style="height:300vh">
+  <div class="stage"><div class="wrap stage-grid flip">
+    <div class="caps" id="capsP">
+      <div class="cap"><h2>The buyer pays.</h2><p>A credit cooperative books one of Rosa's classes at R$ 480. Lúcia adds a 12% fee on top, so the cooperative pays R$ 537.60.</p></div>
+      <div class="cap"><h2>Rosa keeps every real.</h2><p>R$ 480 reaches her by Pix on Friday. Lúcia charges her nothing, in fees or in subscriptions.</p><p class="q">“The first Pix came on a Friday, before I reached the bus stop.”<span>Dona Rosa</span></p></div>
+      <div class="cap"><h2>Partners pay to be useful.</h2><p>A lender, an insurer or an equipment service pays a small fee when Rosa chooses to share her Passport with them. If she says no, there is no fee and no look.</p></div>
+    </div>
+    <div class="moneyvis"><div class="mcard">
+      <p class="lab">One class</p>
+      <p class="amt">R$ 537.60</p>
+      <p class="who">paid by the credit cooperative</p>
+      <div class="mbar"><div class="mbar-in" id="pBar"><div class="a"></div><div class="b"></div></div></div>
+      <div class="mleg">
+        <div id="pL1"><i style="background:var(--teal)"></i><b>Dona Rosa<small>By Pix, on Friday</small></b><span>R$ 480.00</span></div>
+        <div id="pL2"><i style="background:var(--amber)"></i><b>Lúcia<small>12% fee, paid by the buyer</small></b><span>R$ 57.60</span></div>
+      </div>
+      <div class="mpartner" id="pPart"><b>Partners</b> pay a fee only when Rosa shares her Passport with them.</div>
+    </div></div>
+  </div></div>
+</section>
+
+<!-- MURAL -->
+<section class="scene" id="mural" data-scene="M" style="height:360vh">
+  <div class="stage mural-stage"><div class="wrap">
+    <div class="mhead" id="mHead"><h2>Every square is a life.</h2><p>Each one is someone who talked to Lúcia.</p></div>
+    <div class="mgrid" id="mGrid" role="img" aria-label="A mural of many older Brazilians who found paid work through Lúcia, with Dona Rosa at the center"></div>
+  </div></div>
+</section>
+
+<!-- NUMBERS -->
+<section class="numbers" id="numbers">
+  <div class="wrap">
+    <p class="eyebrow">Lúcia, 2035</p>
+    <h2>Rosa is one of</h2>
+    <p class="bignum" aria-label="612,000"><span data-count data-to="612000">612,000</span></p>
+    <p class="lead">older Brazilians who were paid for the first time through Lúcia.</p>
+    <div class="pair">
+      <div><b><span data-count data-to="19">19</span> days</b><span>from the first conversation to the first job, at the median.</span></div>
+      <div><b>R$ 0</b><span>what it costs the people who talk to Lúcia.</span></div>
+    </div>
+    <p class="market">47M Brazilians over 60. <span>If 1 in 10 earned R$ 800 a month, that is R$ 45 billion a year in income, and about R$ 5.4 billion in fees at 12%.</span></p>
+    <p class="fine">Company estimate built for this case. Figures for 2035 are invented. The starting point, 32 million Brazilians aged 60 or older, comes from the 2022 census (IBGE).</p>
+  </div>
+</section>
+
+<!-- WHY 2035 -->
+<section class="why" id="why">
+  <div class="wrap"><p class="eyebrow">Why 2035</p><h2>It could not have worked ten years earlier.</h2></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Why 2035. Use the arrow keys to move between cards.">
+    <article class="hl"><div><p class="k">Voice</p><h3>Agents that never hurry.</h3></div><p>They became cheap enough to listen for an hour, in three sittings, without making anyone feel rushed.</p></article>
+    <article class="hl teal"><div><p class="k">Consent</p><h3>Data that belongs to the person.</h3></div><p>Brazil's Open Finance, begun in 2021, taught the country that data moves only with consent. The Passport applies the same rule to what a person can do.</p></article>
+    <article class="hl amber"><div><p class="k">People</p><h3>A country growing older.</h3></div><div><p class="stat">47M</p><p style="margin-top:14px">Brazilians aged 60 or older by 2035. It was 32 million in the 2022 census.</p></div></article>
+    <article class="hl mint"><div><p class="k">Care</p><h3>Technology starts it. People finish it.</h3></div><p>Every person gets a human companion for the first job. Marta calls on Thursday.</p></article>
+    <article class="hl"><div><p class="k">The road here</p><h3>From 2026 to 2035.</h3></div>
+      <ul class="yrs">
+        <li><b>2026</b><span>AI agents begin to act for people, but still expect them to type and search.</span></li>
+        <li><b>2029</b><span>Voice agents get cheap enough for long, patient conversations.</span></li>
+        <li><b>2031</b><span>Lúcia opens in two cities.</span></li>
+        <li><b>2033</b><span>The first lenders accept a consent-based Passport.</span></li>
+        <li><b>2035</b><span>1.9 million conversations.</span></li>
+      </ul>
+    </article>
+  </div>
+  <div class="wrap railnav"><button class="rbtn" id="prev" type="button" aria-label="Previous card"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rbtn" id="next" type="button" aria-label="Next card"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="wrap">
+    <h2>Rosa teaches her third class on Monday.</h2>
+    <p class="q">“I thought I was finished. It turns out nobody had asked yet.”<span>Dona Rosa</span></p>
+    <p class="name">Lúcia carries the name of a woman who spent her life adapting, until the world began to change faster than she could.</p>
+    <div class="links"><a class="lnk" href="#overview">Back to the top &#8250;</a></div>
+  </div>
+</section>
+
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s,r){return (r||document).querySelector(s)}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+  function clamp(v,a,b){a=a==null?0:a;b=b==null?1:b;return Math.min(b,Math.max(a,v))}
+  function seg(p,a,b){return clamp((p-a)/(b-a))}
+  function ease(t){return t*t*(3-2*t)}
+  function prog(el){var r=el.getBoundingClientRect(),total=r.height-innerHeight;return total>0?clamp(-r.top/total):0}
+  function near(el){var r=el.getBoundingClientRect();return r.bottom>-200&&r.top<innerHeight+200}
+
+  function fit(){$$('.vp').forEach(function(vp){var s=vp.clientWidth/390;$$('.s',vp).forEach(function(el){el.style.transform='scale('+s+')'})})}
+
+  /* crossfading captions: ranges are [start,end] in scene progress */
+  function fade(el,ranges,i,p,f,yFrom){
+    var a=ranges[i][0],b=ranges[i][1],n=ranges.length,o;
+    if(i===0)o=1-seg(p,b-f,b);
+    else if(i===n-1)o=seg(p,a,a+f);
+    else o=Math.min(seg(p,a,a+f),1-seg(p,b-f,b));
+    el.style.opacity=o;
+    el.style.transform='translateY(calc(-50% + '+((1-ease(o))*yFrom)+'px))';
+    el.setAttribute('aria-hidden',o>.5?'false':'true');
+    return o;
+  }
+  function caps(box,ranges,p){$$('.cap',box).forEach(function(el,i){fade(el,ranges,i,p,.05,22)})}
+
+
+  /* ---------- hand-drawn doodles for Rosa's story ---------- */
+  function P(d){return '<path class="d" d="'+d+'"/>'}
+  function C(cx,cy,r){return P('M'+(cx-r)+' '+cy+'a'+r+' '+r+' 0 1 0 '+(2*r)+' 0a'+r+' '+r+' 0 1 0 '+(-2*r)+' 0')}
+  function FC(cx,cy,r,g){return '<circle class="f'+(g?' g':'')+'" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>'}
+  function FP(d,g){return '<path class="f'+(g?' g':'')+'" d="'+d+'"/>'}
+  function bottle(x,y){return P('M'+(x-9)+' '+y+'V'+(y-30)+'Q'+(x-9)+' '+(y-44)+' '+(x-4)+' '+(y-50)+'V'+(y-64)+'H'+(x+4)+'V'+(y-50)+'Q'+(x+9)+' '+(y-44)+' '+(x+9)+' '+(y-30)+'V'+y+'Z')}
+  function fig(x,y,s,o){
+    o=o||{};var r=14*s,hy=y-76*s,nk=y-62*s,hp=y-35*s,sh=nk+8*s,d=o.dir||1,out='';
+    out+=C(x,hy,r);
+    if(o.bun)out+=C(x-d*r*.7,hy-r*1.05,r*.45);
+    if(o.smile)out+=P('M'+(x-6*s)+' '+(hy+4*s)+'Q'+x+' '+(hy+10*s)+' '+(x+6*s)+' '+(hy+4*s));
+    if(o.frown)out+=P('M'+(x-6*s)+' '+(hy+8*s)+'Q'+x+' '+(hy+3*s)+' '+(x+6*s)+' '+(hy+8*s));
+    if(o.sit){
+      out+=P('M'+x+' '+nk+'L'+x+' '+hp);
+      out+=P('M'+x+' '+hp+'H'+(x+d*28*s)+'V'+y);
+      out+=P('M'+(x-d*16*s)+' '+(hp+3)+'H'+(x+d*8*s)+'M'+(x-d*16*s)+' '+(hp+3)+'V'+(hp-40*s)+'M'+(x-d*12*s)+' '+(hp+3)+'V'+y);
+    }else if(o.dress){
+      out+=P('M'+x+' '+nk+'L'+(x-20*s)+' '+(y-20*s)+'L'+(x+20*s)+' '+(y-20*s)+'Z');
+      out+=P('M'+(x-7*s)+' '+(y-20*s)+'L'+(x-8*s)+' '+y+'M'+(x+7*s)+' '+(y-20*s)+'L'+(x+8*s)+' '+y);
+    }else{
+      out+=P('M'+x+' '+nk+'L'+x+' '+hp);
+      out+=P('M'+x+' '+hp+'L'+(x-12*s)+' '+y+'M'+x+' '+hp+'L'+(x+12*s)+' '+y);
+    }
+    var a=o.arms||'down';
+    if(a==='down')out+=P('M'+x+' '+sh+'L'+(x-16*s)+' '+(sh+26*s)+'M'+x+' '+sh+'L'+(x+16*s)+' '+(sh+26*s));
+    if(a==='up')out+=P('M'+x+' '+sh+'L'+(x-18*s)+' '+(sh-24*s)+'M'+x+' '+sh+'L'+(x+18*s)+' '+(sh-24*s));
+    if(a==='point')out+=P('M'+x+' '+sh+'L'+(x-14*s)+' '+(sh+24*s)+'M'+x+' '+sh+'L'+(x+d*38*s)+' '+(sh-10*s));
+    if(a==='hold')out+=P('M'+x+' '+sh+'L'+(x+d*30*s)+' '+(sh+12*s)+'M'+x+' '+sh+'L'+(x+d*22*s)+' '+(sh+22*s));
+    if(a==='desk')out+=P('M'+x+' '+sh+'L'+(x+d*34*s)+' '+(sh+2));
+    return out;
+  }
+  var sc=[];
+  // 1 - Baturité: five siblings, Rosa the smallest
+  (function(){
+    var o=FC(326,86,34)+FC(300,262,28)+P('M8 190Q80 130 170 180T330 172T394 186')+C(322,82,28);
+    for(var i=0;i<8;i++){var a=i*Math.PI/4,x1=322+Math.cos(a)*38,y1=82+Math.sin(a)*38,x2=322+Math.cos(a)*50,y2=82+Math.sin(a)*50;o+=P('M'+x1.toFixed(1)+' '+y1.toFixed(1)+'L'+x2.toFixed(1)+' '+y2.toFixed(1))}
+    o+=P('M10 305H390')+P('M360 305V268')+C(360,254,16);
+    o+=fig(60,305,1)+fig(110,305,.95)+fig(160,305,.9)+fig(210,305,.85)+fig(300,305,.6,{smile:1});
+    sc.push(o);
+  })();
+  // 2 - Fortaleza: smelling bottles
+  (function(){
+    var o=FC(176,150,30)+P('M20 150V100H55V150M65 150V70H105V150M115 150V110H150V150')+P('M10 250H280')+P('M20 250V318M270 250V318')+P('M10 320H390');
+    [50,110,170,230].forEach(function(x){o+=bottle(x,250)});
+    o+=P('M166 176q6 -10 0 -20q-6 -10 0 -20M182 176q6 -10 0 -20q-6 -10 0 -20');
+    o+=fig(335,320,1,{bun:1,dress:1,arms:'hold',dir:-1,smile:1});
+    sc.push(o);
+  })();
+  // 3 - pasta by day, books by night
+  (function(){
+    var o=FC(318,76,28)+P('M40 232Q40 300 110 300Q180 300 180 232Z')+P('M40 232Q110 252 180 232')+P('M58 228Q68 192 84 212T112 200T140 214T166 204')+P('M70 226Q80 196 96 214T122 206T150 218')+P('M80 172q-8 -14 0 -28q8 -14 0 -28M120 166q-8 -14 0 -28q8 -14 0 -28M160 172q-8 -14 0 -28q8 -14 0 -28');
+    o+=C(318,76,28)+P('M250 62h14M257 55v14M372 118h12M378 112v12M262 124h10');
+    o+=P('M230 302L300 282L370 302V232L300 212L230 232Z')+P('M300 212V282')+P('M244 244L288 230M244 259L288 245M312 230L356 244M312 245L356 259');
+    sc.push(o);
+  })();
+  // 4 - the classroom
+  (function(){
+    var o=FP('M305 83A42 42 0 0 0 305 167Z')+P('M130 40H380V210H130Z')+P('M130 214H380')+P('M178 70L188 62V105')+P('M168 120H208')+P('M170 145Q175 130 190 135Q205 142 170 170H208')+C(305,125,42)+P('M305 83V167')+P('M10 322H390');
+    o+=fig(66,322,1.5,{bun:1,dress:1,arms:'point',smile:1});
+    [170,250,330].forEach(function(x){o+=C(x,290,12)+P('M'+(x-20)+' 322Q'+x+' 298 '+(x+20)+' 322')});
+    o+=P('M270 316L286 282');
+    sc.push(o);
+  })();
+  // 5 - the exam, the public office
+  (function(){
+    var o=FC(336,252,32)+P('M40 142L145 82L250 142Z')+P('M50 150H240')+P('M65 154V250M115 154V250M170 154V250M225 154V250')+P('M40 250H250M28 268H262M16 286H274')+P('M145 82V42L172 52L145 62')+P('M290 150H375V290H290Z')+P('M302 175H362M302 195H362M302 215H340')+P('M310 256L328 274L362 236');
+    sc.push(o);
+  })();
+  // 6 - the machines
+  (function(){
+    var o=FC(290,172,52)+P('M10 322H390')+P('M250 142H330V202H250Z')+P('M290 142V116')+C(290,108,7)+C(270,170,6)+C(310,170,6)+P('M272 190H308')+P('M245 202H335V292H245Z')+P('M245 222L215 252L240 272M335 222L365 252L340 272')+P('M265 292V322M315 292V322')+P('M178 100H208V132H178ZM188 110H198M188 120H198')+P('M345 82H375V114H345ZM355 92H365M355 102H365');
+    o+=fig(86,322,1.2,{bun:1,dress:1,arms:'down',frown:1})+P('M74 112Q74 90 94 90Q114 90 112 108Q110 120 94 128V140')+C(94,154,3);
+    sc.push(o);
+  })();
+  // 7 - dead weight
+  (function(){
+    var s=1.1,y=322,desk=y-54*s+2;
+    var o=FP('M110 100Q92 100 92 80Q92 60 118 62Q128 40 158 48Q184 30 210 55Q240 50 244 80Q246 100 220 100Z',1)+P('M110 100Q92 100 92 80Q92 60 118 62Q128 40 158 48Q184 30 210 55Q240 50 244 80Q246 100 220 100Z')+P('M122 120l-6 18M152 118l-6 18M182 120l-6 18M212 118l-6 18')+C(332,120,24)+P('M332 120V104M332 120L344 127');
+    o+=P('M10 322H390')+fig(150,y,s,{bun:1,sit:1,frown:1,arms:'desk'})+P('M190 '+desk.toFixed(1)+'H340')+P('M200 '+desk.toFixed(1)+'V322M330 '+desk.toFixed(1)+'V322');
+    sc.push(o);
+  })();
+  // 8 - a Sunday: just talk to it
+  (function(){
+    var o=FC(200,226,50)+P('M10 322H390')+P('M60 112H168Q180 112 180 124V148Q180 160 168 160H106L86 180L90 160H72Q60 160 60 148V124Q60 112 72 112Z')+P('M78 136q6 -10 12 0t12 0t12 0t12 0')+P('M180 182H220Q226 182 226 188V266Q226 272 220 272H180Q174 272 174 266V188Q174 182 180 182Z')+P('M190 216V236M200 206V246M210 216V236')+P('M155 214Q145 226 155 238M245 214Q255 226 245 238')+P('M320 112C320 92 292 92 292 112C292 130 320 142 320 148C320 142 348 130 348 112C348 92 320 92 320 112Z');
+    o+=fig(128,322,1.1,{bun:1,dress:1,arms:'hold',smile:1})+fig(278,322,.85,{arms:'hold',dir:-1,smile:1});
+    sc.push(o);
+  })();
+  var doodleBox=$('#doodles'),doodles=[];
+  sc.forEach(function(inner){
+    var wrap=document.createElement('div');
+    wrap.innerHTML='<svg viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg"><defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter></defs><g filter="url(#rough)">'+inner+'</g></svg>';
+    var svg=wrap.firstChild;
+    var ps=Array.prototype.slice.call(svg.querySelectorAll('.d')),fs=Array.prototype.slice.call(svg.querySelectorAll('.f'));
+    ps.forEach(function(p){p.setAttribute('pathLength','1')});
+    doodleBox.appendChild(svg);
+    doodles.push({el:svg,ps:ps,fs:fs});
+  });
+  function drawDoodle(D,draw){
+    var n=D.ps.length;
+    D.ps.forEach(function(p,i){var a=i/n*.62,t=seg(draw,a,a+.38);p.style.strokeDashoffset=(1.02-1.02*ease(t)).toFixed(3)});
+    var f=seg(draw,.4,.85);D.fs.forEach(function(e){e.style.opacity=(.9*f).toFixed(3)});
+  }
+
+  /* ---------- Rosa's walk ---------- */
+  var chaps=$$('#walkCaps .chap'),dots=$$('#walkDots i'),walkStage=$('#walkStage');
+  var bgs=['#F3EADF','#E9EEF0','#F2EDD8','#E7EFE3','#E7EBF2','#DCE0E4','#CDD2D7','#FFF0C6'];
+  function rgb(h){return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
+  var bgRGB=bgs.map(rgb);
+  function updWalk(p){
+    var n=chaps.length,ranges=[],i;
+    for(i=0;i<n;i++)ranges.push([i/n,(i+1)/n]);
+    var f=.35/n*1.0+.012;
+    chaps.forEach(function(c,k){var o=fade(c,ranges,k,p,.035,26),D=doodles[k];D.el.style.opacity=o;if(o>.001){drawDoodle(D,seg(seg(p,k/n,(k+1)/n),.02,.5))}});
+    var cur=Math.min(n-1,Math.floor(p*n));
+    dots.forEach(function(d,k){d.classList.toggle('on',k===cur)});
+    var pos=clamp(p*n-.5,0,n-1),i0=Math.floor(pos),i1=Math.min(n-1,i0+1),t=ease(pos-i0);
+    var c0=bgRGB[i0],c1=bgRGB[i1];
+    walkStage.style.background='rgb('+Math.round(c0[0]+(c1[0]-c0[0])*t)+','+Math.round(c0[1]+(c1[1]-c0[1])*t)+','+Math.round(c0[2]+(c1[2]-c0[2])*t)+')';
+  }
+
+  /* ---------- definition reveal ---------- */
+  var revealEl=$('#reveal'),words=[];
+  (function split(){
+    function walk(node,hot){
+      Array.prototype.slice.call(node.childNodes).forEach(function(ch){
+        if(ch.nodeType===3){
+          var parts=ch.textContent.split(/(\s+)/),frag=document.createDocumentFragment();
+          parts.forEach(function(pt){
+            if(!pt)return;
+            if(/^\s+$/.test(pt)){frag.appendChild(document.createTextNode(pt))}
+            else{var s=document.createElement('span');s.className='w'+(hot?' hot':'');s.textContent=pt;frag.appendChild(s);words.push(s)}
+          });
+          node.replaceChild(frag,ch);
+        }else if(ch.nodeType===1){walk(ch,hot||ch.classList.contains('hot'))}
+      });
+    }
+    walk(revealEl,false);
+  })();
+  function updReveal(p){
+    var lit=seg(p,.08,.84)*words.length;
+    words.forEach(function(w,i){
+      var t=clamp(lit-i);
+      w.style.opacity=(.18+.82*t).toFixed(3);
+      if(w.classList.contains('hot'))w.style.color=t>.98?'#0F4C4A':'';
+    });
+  }
+
+  /* ---------- scene A ---------- */
+  var typed=$('#typedA'),fullA=typed.getAttribute('data-text'),aTalk=$('#aTalk'),aHeard=$('#aHeard'),hc=$$('.hc'),aBtn=$('#aBtn');
+  function updA(p){
+    caps($('#capsA'),[[0,.34],[.34,.68],[.68,1]],p);
+    var n=Math.floor(seg(p,.04,.27)*fullA.length);
+    typed.textContent=fullA.slice(0,n);
+    var t=ease(seg(p,.31,.39));
+    aTalk.style.opacity=1-t;aHeard.style.opacity=t;
+    hc.forEach(function(c,i){var k=ease(seg(p,.38+i*.05,.48+i*.05));c.style.opacity=k;c.style.transform='translateY('+((1-k)*20)+'px)'});
+    aBtn.classList.toggle('press',p>.82);
+  }
+
+  /* ---------- scene B ---------- */
+  var bc=$$('.bc'),bBest=$('#bBest'),bMarta=$('#bMarta'),bNo=$('#bNo'),bTag=$('#bTag');
+  function updB(p){
+    caps($('#capsB'),[[0,.4],[.4,.74],[.74,1]],p);
+    bc.forEach(function(c,i){var k=ease(seg(p,.02+i*.07,.14+i*.07));c.style.opacity=k;c.style.transform='translateY('+((1-k)*26)+'px)'});
+    var h=ease(seg(p,.2,.3));bBest.style.boxShadow='0 0 0 '+(3*h)+'px rgba(242,181,59,'+h+')';
+    var m=ease(seg(p,.42,.52));bMarta.style.opacity=m;bMarta.style.transform='translateY('+((1-m)*24)+'px)';
+    bNo.style.opacity=ease(seg(p,.7,.78));
+    var tg=ease(seg(p,.76,.86));bTag.style.opacity=tg;bTag.style.transform='scale('+(.85+.15*tg)+')';
+  }
+
+  /* ---------- scene C ---------- */
+  var cSk=$('#cSkills'),cWho=$('#cWho'),cTg=$('#cTg'),cLook=$('#cLook'),cErase=$('#cErase'),cDone=$('#cDone');
+  function updC(p){
+    caps($('#capsC'),[[0,.34],[.34,.7],[.7,1]],p);
+    var a=ease(seg(p,.02,.12));cSk.style.opacity=a;cSk.style.transform='translateY('+((1-a)*20)+'px)';
+    var w=ease(seg(p,.2,.3));cWho.style.opacity=w;cWho.style.transform='translateY('+((1-w)*20)+'px)';
+    cTg.classList.toggle('on',p>.44);
+    var l=ease(seg(p,.52,.62));cLook.style.opacity=l;cLook.style.transform='translateY('+((1-l)*20)+'px)';
+    cErase.classList.toggle('ring',p>.72&&p<.9);
+    cErase.classList.toggle('press',p>.86);
+    cDone.style.opacity=ease(seg(p,.92,.98));
+  }
+
+  /* ---------- layers ---------- */
+  var L1=$('#L1'),L2=$('#L2'),L3=$('#L3'),lyi=$$('#lyl .lyi');
+  function updL(p){
+    var gap=4+66*ease(seg(p,.12,.42));
+    L3.setAttribute('transform','translate(0,0)');
+    L2.setAttribute('transform','translate(0,'+(150+gap)+')');
+    L1.setAttribute('transform','translate(0,'+(300+2*gap)+')');
+    var a;
+    if(p<.46)a=0;else if(p<.64)a=1;else if(p<.82)a=2;else if(p<.95)a=3;else a=-1;
+    [L1,L2,L3].forEach(function(g,i){g.style.opacity=(a<=0||a===i+1)?1:.22});
+    var narrow=window.innerWidth<=900;
+    lyi.forEach(function(el,i){
+      var on=a===i+1,passed=a>i+1,all=a===-1,o;
+      if(narrow)o=(on||(all&&i===2))?1:0;
+      else o=all?1:(on?1:(passed?.4:0));
+      el.style.opacity=o;
+      el.style.transform=o>0?'translateX(0)':'translateX(10px)';
+    });
+  }
+
+  /* ---------- pricing ---------- */
+  var pBar=$('#pBar'),pL1=$('#pL1'),pL2=$('#pL2'),pPart=$('#pPart');
+  function updP(p){
+    caps($('#capsP'),[[0,.34],[.34,.68],[.68,1]],p);
+    pBar.style.transform='scaleX('+ease(seg(p,.02,.26))+')';
+    var split=p>.36;
+    pBar.classList.toggle('split',split);
+    pL1.classList.toggle('on',p>.4);
+    pL2.classList.toggle('on',p>.46);
+    pPart.classList.toggle('on',p>.72);
+  }
+
+
+  /* ---------- mural ---------- */
+  var people=[["Seu Antônio, 71","Teaches guitar · Recife"],["Dona Neide, 64","Mends clothes for a boutique · Salvador"],["Seu Raimundo, 69","Fixes bikes for a delivery co-op · Fortaleza"],["Dona Helena, 73","Reads contracts for a law firm · Porto Alegre"],["Seu Jorge, 66","Drives patients to clinics · Belém"],["Dona Conceição, 70","Sells her cakes to cafés · Curitiba"],["Seu Messias, 75","Tutors maths for exams · Goiânia"],["Dona Francisca, 68","Looks after plants for offices · Manaus"],["Seu Osvaldo, 72","Builds furniture to order · Belo Horizonte"],["Dona Ivone, 65","Translates for a clinic · Florianópolis"],["Seu Benedito, 67","Teaches fishing nets · Natal"],["Dona Maria José, 74","Sews school uniforms · São Luís"],["Seu Aluísio, 69","Keeps books for 12 shops · Campinas"],["Dona Teresa, 63","Leads a choir class · Maceió"],["Seu Valdemar, 76","Repairs radios and phones · Teresina"],["Dona Lourdes, 71","Cooks lunch for a school · Vitória"],["Seu Hélio, 64","Guides city history walks · Salvador"],["Dona Socorro, 66","Writes letters for neighbours · Juazeiro"],["Seu Edson, 70","Paints houses with a crew · Santos"],["Dona Marlene, 68","Teaches crochet online · Joinville"],["Seu Paulo, 73","Coaches a youth football team · Recife"],["Dona Rita, 62","Manages a community garden · Brasília"],["Seu Ernesto, 77","Repairs shoes at a market · Belém"],["Dona Cida, 69","Grows herbs for restaurants · Cuiabá"],["Seu Zé Carlos, 65","Runs a repair clinic for sewing machines · Campo Grande"],["Dona Dalva, 72","Bakes bread for a hostel · Aracaju"],["Seu Francisco, 68","Inspects crops for a co-op · Londrina"],["Dona Alzira, 75","Teaches Portuguese to migrants · São Paulo"],["Seu Neto, 63","Fits tiles and floors · Fortaleza"],["Dona Vera, 67","Tailors wedding dresses · Porto Alegre"],["Seu Lauro, 71","Plays at weddings and parties · João Pessoa"],["Dona Odete, 70","Organises small-shop invoices · Manaus"],["Seu Abel, 74","Drives a tour boat · Belém"],["Dona Luzia, 66","Cares for kids after school · Salvador"]];
+  var mGrid=$('#mGrid'),mHead=$('#mHead'),tiles=[],rosaTile=null,mCfg={S:1,dx:0,dy:0};
+  function buildMural(){
+    var narrow=innerWidth<=900,cols=narrow?3:7,rows=narrow?7:5,total=cols*rows,mid=Math.floor(total/2);
+    mGrid.innerHTML='';tiles=[];
+    var pi=0;
+    for(var i=0;i<total;i++){
+      var d=document.createElement('div');
+      if(i===mid){d.className='tile rosa';d.innerHTML='<b>Dona Rosa, 67</b><span>Teaches budgeting classes · Fortaleza</span>';rosaTile=d}
+      else{var pr=people[pi%people.length];pi++;d.className='tile t'+(i%4);d.innerHTML='<b>'+pr[0]+'</b><span>'+pr[1]+'</span>'}
+      mGrid.appendChild(d);
+      var cx=i%cols,cy=Math.floor(i/cols),mx=mid%cols,my=Math.floor(mid/cols);
+      tiles.push({el:d,dist:Math.sqrt(Math.pow(cx-mx,2)+Math.pow(cy-my,2)),rosa:i===mid});
+    }
+    var maxd=0;tiles.forEach(function(t){if(t.dist>maxd)maxd=t.dist});
+    tiles.forEach(function(t){t.n=maxd?t.dist/maxd:0});
+    var wrapW=Math.min(1180,innerWidth)-40,g=narrow?6:12,headH=mHead.offsetHeight+18;
+    var availH=innerHeight-52-headH-32;
+    var tw=Math.min(168,(wrapW-g*(cols-1))/cols),th=Math.min(tw*.74,(availH-g*(rows-1))/rows);
+    mGrid.style.setProperty('--c',cols);mGrid.style.setProperty('--tw',tw+'px');mGrid.style.setProperty('--th',th+'px');mGrid.style.setProperty('--g',g+'px');
+    mGrid.style.setProperty('--fs',Math.max(10,Math.min(tw*.1,th*.14))+'px');
+    rosaTile.style.transform='none';
+    var st=$('#mural .stage').getBoundingClientRect(),r=rosaTile.getBoundingClientRect();
+    var cx2=r.left-st.left+r.width/2,cy2=r.top-st.top+r.height/2;
+    var tx=st.width/2,ty=52+(st.height-52)/2;
+    mCfg.dx=tx-cx2;mCfg.dy=ty-cy2;
+    mCfg.S=Math.min((st.width-40)/r.width,(st.height-52-40)/r.height)*.96;
+  }
+  function updM(p){
+    var t=ease(seg(p,.1,.5)),s=mCfg.S+(1-mCfg.S)*t;
+    rosaTile.style.transform='translate('+(mCfg.dx*(1-t))+'px,'+(mCfg.dy*(1-t))+'px) scale('+s+')';
+    tiles.forEach(function(x){
+      if(x.rosa)return;
+      var a=.34+x.n*.36,o=ease(seg(p,a,a+.14));
+      x.el.style.opacity=o;x.el.style.transform='scale('+(.7+.3*o)+')';
+    });
+    mHead.style.opacity=ease(seg(p,.8,.94));
+  }
+  buildMural();
+  addEventListener('resize',function(){buildMural();frame()});
+
+  var scenes=[
+    {el:$('#rosa'),fn:updWalk},
+    {el:$('#define'),fn:updReveal},
+    {el:$('#talk'),fn:updA},
+    {el:$('#work'),fn:updB},
+    {el:$('#passport'),fn:updC},
+    {el:$('#build'),fn:updL},
+    {el:$('#pay'),fn:updP},
+    {el:$('#mural'),fn:updM}
+  ];
+  var ticking=false;
+  function frame(){ticking=false;scenes.forEach(function(s){if(near(s.el))s.fn(prog(s.el))})}
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+  addEventListener('scroll',req,{passive:true});
+  addEventListener('resize',function(){fit();frame()});
+  fit();
+  scenes.forEach(function(s){s.fn(prog(s.el))});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fit();frame()});
+
+  /* ---------- nav highlight + counters ---------- */
+  var links={};$$('.nav .lk').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+  if('IntersectionObserver' in window){
+    var map={overview:'overview',rosa:'rosa',define:'rosa',talk:'talk',work:'talk',passport:'talk',build:'talk',pay:'pay',mural:'pay',numbers:'why',why:'why'};
+    var navIO=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          $$('.nav .lk').forEach(function(a){a.classList.remove('on')});
+          var k=map[e.target.id];if(links[k])links[k].classList.add('on');
+        }
+      });
+    },{rootMargin:'-45% 0px -45% 0px'});
+    Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)navIO.observe(el)});
+
+    function fmt(n){return Math.round(n).toLocaleString('en-US')}
+    var cio=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        cio.unobserve(e.target);
+        if(reduce)return;
+        var el=e.target,to=parseFloat(el.getAttribute('data-to')),t0=null,dur=1600;
+        function step(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/dur),v=1-Math.pow(1-k,4);el.textContent=fmt(to*v);if(k<1)requestAnimationFrame(step);else el.textContent=fmt(to)}
+        el.textContent='0';requestAnimationFrame(step);
+      });
+    },{threshold:.5});
+    $$('[data-count]').forEach(function(el){cio.observe(el)});
+  }
+
+  /* ---------- carousel ---------- */
+  var rail=$('#rail'),prev=$('#prev'),next=$('#next');
+  function cardW(){var c=$('.hl',rail);return c?c.getBoundingClientRect().width+20:600}
+  function railState(){prev.disabled=rail.scrollLeft<8;next.disabled=rail.scrollLeft>rail.scrollWidth-rail.clientWidth-8}
+  prev.addEventListener('click',function(){rail.scrollBy({left:-cardW(),behavior:'smooth'})});
+  next.addEventListener('click',function(){rail.scrollBy({left:cardW(),behavior:'smooth'})});
+  rail.addEventListener('scroll',railState,{passive:true});
+  rail.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){e.preventDefault();rail.scrollBy({left:cardW(),behavior:'smooth'})}
+    if(e.key==='ArrowLeft'){e.preventDefault();rail.scrollBy({left:-cardW(),behavior:'smooth'})}
+  });
+  railState();
+
+  /* ---------- hero wave ---------- */
+  var cv=$('#wave'),ctx=cv.getContext('2d'),W=0,H=0,visible=true,mx=.5,amp=1;
+  function size(){var dpr=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+  var lines=[
+    {c:'rgba(15,76,74,.95)',f1:5.2,f2:11,s:.9,ph:0,w:2.6,a:1},
+    {c:'rgba(242,181,59,1)',f1:6.4,f2:13,s:1.15,ph:1.8,w:3,a:.9},
+    {c:'rgba(29,29,31,.35)',f1:4.2,f2:9,s:.7,ph:3.2,w:1.6,a:.75},
+    {c:'rgba(47,122,116,.5)',f1:7.6,f2:15,s:1.4,ph:4.4,w:1.4,a:.6},
+    {c:'rgba(242,181,59,.55)',f1:3.4,f2:8,s:.6,ph:5.5,w:1.4,a:.55}
+  ];
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    var A=H*.34*amp;
+    lines.forEach(function(L){
+      ctx.beginPath();
+      for(var x=0;x<=W;x+=3){
+        var nx=x/W,env=Math.pow(Math.sin(Math.PI*nx),1.6);
+        var focus=Math.exp(-Math.pow((nx-mx)*2.2,2))*.55+.45;
+        var y=H/2+env*focus*A*L.a*(Math.sin(nx*L.f1*Math.PI+t*.0011*L.s+L.ph)*.62+Math.sin(nx*L.f2*Math.PI-t*.0016*L.s+L.ph*2)*.38);
+        if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle=L.c;ctx.lineWidth=L.w;ctx.stroke();
+    });
+  }
+  size();
+  if(reduce){draw(0)}
+  else{
+    (function loop(t){if(visible)draw(t);requestAnimationFrame(loop)})(0);
+    cv.parentNode.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mx=clamp((e.clientX-r.left)/r.width)});
+  }
+  addEventListener('resize',size);
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(cv)}
+  addEventListener('scroll',function(){amp=1-clamp(scrollY/(innerHeight*.9))*.7},{passive:true});
+})();
+</script>
+
+</body>
+</html>
